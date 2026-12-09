@@ -1,99 +1,72 @@
-# 🎓 SBC Article AI Skill
+# SBC Article: skill para artigos no padrão SBC
 
-**Um ecossistema inteligente de workflows para auxílio na criação, estruturação e revisão de artigos acadêmicos seguindo rigorosamente os padrões da Sociedade Brasileira de Computação (SBC).**
+> Skill para agentes de código (Claude Code) que ajuda o pesquisador a estruturar, escrever, formatar em LaTeX e validar artigos acadêmicos no padrão da Sociedade Brasileira de Computação.
 
-[![AI Powered](https://img.shields.io/badge/AI-Powered-blue.svg)](#architecture)
-[![Standard](https://img.shields.io/badge/Standard-SBC%20Template-green.svg)](https://www.sbc.org.br/documentos-e-publicacoes/templates-para-artigos-e-capitulos-de-livros)
-[![Ethics](https://img.shields.io/badge/Ethics-Researcher%20First-red.svg)](#-aviso-de-integridade-acadêmica)
+![Licença MIT](https://img.shields.io/github/license/gustavo-mazur/sbc-article-skill?style=flat-square)
+![Estrelas](https://img.shields.io/github/stars/gustavo-mazur/sbc-article-skill?style=flat-square)
 
----
+> **Aviso de integridade acadêmica.** A skill é um copiloto normativo e consultor de estrutura. **Não deve gerar artigos inteiros de forma autônoma.** Ela ajuda a organizar suas ideias e dados reais no fluxo IMRaD, conferir normas da SBC e do LaTeX, revisar a fluidez de texto escrito por você e achar lacunas de argumentação. Autoria, veracidade dos dados e conclusões são responsabilidade do pesquisador. Nunca submeta texto gerado por IA sem revisão humana completa, e verifique cada referência: a skill manda o agente não inventar citações, mas a conferência final é sua.
 
-### ⚠️ AVISO DE INTEGRIDADE ACADÊMICA
+## O que ela faz
 
-**Esta skill foi desenvolvida para atuar como um Copiloto Normativo e Consultor de Estrutura. Ela NÃO deve ser utilizada para gerar artigos inteiros de forma autônoma.**
+Ao ser ativada, a skill pergunta o que você quer fazer e segue o workflow correspondente:
 
-A autoria científica exige responsabilidade, análise crítica e originalidade que apenas o pesquisador humano pode prover. O uso desta ferramenta deve focar em:
-1.  **Suporte à Estruturação:** Organizar suas ideias e dados reais no fluxo IMRaD.
-2.  **Conformidade Normativa:** Garantir que as normas da SBC e LaTeX sejam seguidas.
-3.  **Melhoria de Fluidez:** Revisar gramática e estilo acadêmico de textos escritos por você.
-4.  **Descoberta de Gaps:** Identificar onde sua argumentação precisa de mais provas ou referências.
+| Workflow | Para quê |
+|---|---|
+| `kickoff-article` | Iniciar um artigo a partir de uma ideia ou pesquisa |
+| `organize-data` | Estruturar dados e resultados que você já tem |
+| `write-section` | Escrever ou melhorar uma seção (introdução, metodologia, conclusão, resumo) |
+| `find-evidence` | Buscar embasamento científico e referências |
+| `latex-formatting` | Formatar no template LaTeX da SBC |
+| `validate-article` | Validar com a lista de Definition of Done (DoD) e a rubrica de qualidade |
+| `select-venue` | Escolher evento ou revista (com o guia de Qualis atualizado para 2025-2028) |
+| `check-citations` | Verificar se uma referência existe e checar seu Qualis |
 
-**O pesquisador é o único responsável pelo conteúdo, veracidade dos dados e conclusões do trabalho.** Nunca submeta um texto gerado por IA sem revisão humana exaustiva.
+O artigo só é considerado pronto para revisão final com 100% dos itens bloqueantes do [`templates/dod-checklist.md`](templates/dod-checklist.md) e pelo menos 24 de 30 na [rubrica de qualidade](templates/quality-rubric.md).
 
----
+## Instalação
 
-## 🚀 Funcionalidades de Suporte
+Clone o repositório dentro da pasta de skills do Claude Code (`~/.claude/skills/` no macOS e Linux, `%USERPROFILE%\.claude\skills\` no Windows):
 
-- **Orquestração de Workflows:** 7 pipelines que guiam o pesquisador por cada fase da escrita (Kickoff, Organização, Escrita, Evidência, LaTeX, Validação, Seleção de Venue).
-- **Consultoria Normativa:** Aplicação automática das normas SBC (margens, fontes, citações, estrutura).
-- **Garantia de Qualidade (DoD):** Sistema de *Definition of Done* que ajuda o autor a verificar se não esqueceu requisitos críticos de submissão.
-- **Diretrizes de Integridade:** Guidelines integrados que ensinam o agente de IA a agir como revisor crítico, e não como gerador passivo.
-- **Estratégias de Embasamento:** Métodos estruturados para auxiliar o pesquisador a encontrar evidências reais em bases científicas.
-
----
-
-## 🏗️ Arquitetura da Skill
-
-A skill segue o padrão de **Divulgação Progressiva**, mantendo o contexto do agente limpo e carregando conhecimento sob demanda.
-
-### Estrutura de Diretórios
-
-```
-sbc-article/
-├── SKILL.md                # Cérebro: Instruções mestres e roteamento
-├── references/             # Base de Conhecimento (Domain Knowledge)
-│   ├── sbc-standards.md    # Normas técnicas da SBC
-│   ├── academic-writing.md # Estilo e gramática acadêmica
-│   └── ...                 # Guias de citações, QUALIS e ética
-├── workflows/              # Procedimentos Operacionais (Workflows)
-│   ├── kickoff-article.md  # Início estruturado de projetos
-│   ├── write-section.md    # Auxílio na escrita modular de seções
-│   └── ...                 # Validação, LaTeX e busca de provas
-└── templates/              # Artefatos e Ferramentas de Medição
-    ├── dod-checklist.md    # Critérios de aceitação binários
-    └── quality-rubric.md   # Avaliação multidimensional (Score 1-5)
+```bash
+cd ~/.claude/skills
+git clone https://github.com/gustavo-mazur/sbc-article-skill.git sbc-article
 ```
 
----
+O nome da pasta deve ser `sbc-article`, igual ao `name` do [`SKILL.md`](SKILL.md). Para renderizar o artigo final você precisa de uma distribuição LaTeX (opcional).
 
-## 🛠️ Instalação e Uso
+## Exemplo de uso
 
-### Pré-requisitos
-- **Claude Code** ou **Gemini CLI** instalado.
-- Ambiente configurado com suporte a **LaTeX** (opcional, para renderização final).
+> "Ajude-me a organizar meus resultados experimentais no padrão de seção da SBC."
 
-### Instalação (Manual)
-1. Clone este repositório no diretório de skills do seu agente:
-   ```bash
-   cd ~/.claude/skills # ou caminho equivalente
-   git clone https://github.com/seu-usuario/sbc-article.git
-   ```
+A skill segue o workflow `organize-data`, que conduz as perguntas sobre seus dados e organiza a seção, sem inventar resultados.
 
-### Como usar
-Ative a skill pedindo ajuda para estruturar ou revisar um artigo:
-> *"Ajude-me a organizar meus resultados experimentais no padrão de seção da SBC."*
+## Quando não usar
 
----
+- Para gerar um artigo completo a partir de um tema.
+- Para eventos fora da SBC, com outro modelo (o template e as normas aqui são os da SBC).
+- Como substituto de revisão por orientador ou pares.
 
-## 📊 Métricas de Qualidade
+## Como a skill é organizada
 
-Diferente de ferramentas de "geração rápida", esta skill aplica critérios de rigor científico:
+A skill carrega o conhecimento sob demanda (divulgação progressiva), para não encher o contexto do agente:
 
-### Definition of Done (DoD)
-Um trabalho é considerado "Apto para Revisão Final" apenas se:
-1. Seguir 100% dos critérios do `templates/dod-checklist.md`.
-2. **Todas** as referências forem verificadas pelo autor humano como existentes e pertinentes.
-3. Os dados apresentados forem fruto de pesquisa real, não simulações de IA.
+```text
+sbc-article-skill/
+├── SKILL.md          # princípios, menu de entrada e roteamento
+├── references/       # normas SBC, escrita acadêmica em português, citações, Qualis, ética de IA
+├── workflows/        # os 8 procedimentos acima
+├── templates/        # DoD, rubrica de qualidade, template completo e de seções
+├── ARCHITECTURE.md   # decisões de design
+└── CONTRIBUTING.md
+```
 
----
+O design está detalhado em [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
-## 🤝 Contribuição
+## Contribuindo
 
-Interessado em adicionar templates para eventos específicos da SBC (ex: SBES, SIBGRAPI)? 
-Consulte o arquivo `CONTRIBUTING.md`.
+Contribuições de templates para eventos específicos da SBC (SBES, SIBGRAPI, IHC e outros) e correções nas referências são bem-vindas. Veja [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
----
+## Licença
 
-## 📄 Licença
-
-Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
+MIT. Veja [`LICENSE`](LICENSE).
